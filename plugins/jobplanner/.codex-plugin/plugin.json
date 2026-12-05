@@ -1,7 +1,7 @@
 {
   "name": "house-blend-jobs",
-  "version": "0.1.19",
-  "description": "Skills for working with your firm's JobPlanner through its connector: see your week and what's late, log an email to a job, review the team's workload, and write your firm's import plugin",
+  "version": "0.1.20",
+  "description": "Skills for working with your firm's JobPlanner through its connector: see your week and what's late, log an email to a job, review the team's workload, review and set up your firm, and write your firm's import plugin",
   "author": {
     "name": "House Blend Studios"
   },
@@ -30,6 +30,7 @@
       "Turn a new order into a draft job for you to finish",
       "Change a due date or an assignment after you say yes, or propose a step mark for you to confirm",
       "Answer questions about the firm's history with a report and a chart",
+      "Review how the firm is set up and advise, proposing changes for an administrator to confirm",
       "Write and test the firm's import plugin, saved as a draft for an administrator to publish"
     ],
     "supportURL": "https://jobplannerhq.com/assistant"

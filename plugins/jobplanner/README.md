@@ -21,6 +21,7 @@ Skills for working with your firm's JobPlanner from an AI agent, and the JobPlan
 | `email-to-job` | log an email on a job, or turn a new order into a draft job | `find_jobs`, `get_job`, `add_job_note`, `draft_job` |
 | `import-plugin` | write or change the firm's import plugin (administrators, who allow the import permission when connecting) | `authoring_brief`, `list_samples`, `read_sample`, `read_version`, `catalog`, `try_plugin`, `diff`, `save_draft` |
 | `whats-late` | see what's late and whose turn each one is, or where one job stands and who has it | `late_jobs`, `find_jobs`, `get_job` |
+| `firm-setup` | review how the firm is set up, with advice, and set it up: changes are proposed for an administrator to confirm (administrators allow the set-up permission when connecting) | `describe_firm`, `get_process`, `review_setup`, `propose_setup_change`, `propose_people` |
 | `workload-review` | see who's carrying what and who has room, from the Workload page's own figures (hours are estimates of the work left) | `team_workload`, `list_people`, `find_jobs` |
 
 
@@ -28,9 +29,10 @@ Skills for working with your firm's JobPlanner from an AI agent, and the JobPlan
 
 The skills hold no data and send nothing anywhere themselves. They tell your agent which of your connector's tools to call and in what order. Whatever those tools return goes to your own agent session, on your own account: jobs, notes, people, and for the import plugin the sample sheets, catalog and drafts. That's all under the permissions you granted when you connected.
 
-Two kinds of writes need you:
+Three kinds of writes need you:
 - **Notes:** the agent shows you a note before adding it.
 - **Draft jobs and import-plugin drafts:** nothing goes live until you save the job, or publish the plugin from Admin › Import, yourself.
+- **Set-up changes:** proposed only; an administrator confirms each one on its Settings page or on People.
 
 ## Other agents
 

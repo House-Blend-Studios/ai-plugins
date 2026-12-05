@@ -10,8 +10,8 @@
   "plugins": [
     {
       "name": "house-blend-jobs",
-      "description": "Skills for your firm's JobPlanner connector: your week, what's late, the team's workload, an email to a job, and your firm's import plugin",
-      "version": "0.1.19",
+      "description": "Skills for your firm's JobPlanner connector: your week, what's late, the team's workload, an email to a job, your firm's set-up, and your firm's import plugin",
+      "version": "0.1.20",
       "author": {
         "name": "House Blend Studios"
       },

@@ -16,6 +16,11 @@
     "list_people",
     "team_workload",
     "my_work",
-    "late_jobs"
+    "late_jobs",
+    "describe_firm",
+    "get_process",
+    "review_setup",
+    "propose_setup_change",
+    "propose_people"
   ]
 }
