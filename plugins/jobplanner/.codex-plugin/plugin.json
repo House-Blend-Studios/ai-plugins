@@ -1,6 +1,6 @@
 {
   "name": "house-blend-jobs",
-  "version": "0.1.18",
+  "version": "0.1.19",
   "description": "Skills for working with your firm's JobPlanner through its connector: see your week and what's late, log an email to a job, review the team's workload, and write your firm's import plugin",
   "author": {
     "name": "House Blend Studios"
@@ -13,12 +13,25 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "House Blend Jobs",
-    "shortDescription": "Your firm's JobPlanner: your week, what's late, the team's workload, emails to jobs",
+    "shortDescription": "Your firm's jobs, in chat",
     "developerName": "House Blend Studios",
     "category": "Productivity",
     "websiteURL": "https://jobplannerhq.com/",
     "privacyPolicyURL": "https://jobplannerhq.com/privacy",
     "composerIcon": "./.claude-plugin/icon.png",
-    "logo": "./.claude-plugin/icon.png"
+    "logo": "./.claude-plugin/icon.png",
+    "longDescription": "House Blend Jobs connects ChatGPT to your firm's JobPlanner, where your firm tracks every job from order to delivery. Ask what's on your plate this week, what's late and whose turn it is, or who on the team has room for another job, and get the same answers your dashboard and Workload page give. Paste a client's email to log it against the right job, or turn a new order into a draft job. Changes to a job's due date or assignments are made only after you say yes, and step marks wait for you to confirm them on the job's page. Administrators can also write the firm's import plugin, which reads the firm's own job spreadsheet into JobPlanner. You sign in to your own firm's JobPlanner, and the plugin sees and does only what your roles allow.",
+    "capabilities": [
+      "See what's on your plate today, this week and later, and what of yours is overdue",
+      "List late jobs and whose turn each one is",
+      "Review who on the team is carrying what and who has room, from the Workload page's figures",
+      "Find jobs and read where each stands: its steps, its people and its latest notes",
+      "Log an email or a note against a job, shown to you before it is written",
+      "Turn a new order into a draft job for you to finish",
+      "Change a due date or an assignment after you say yes, or propose a step mark for you to confirm",
+      "Answer questions about the firm's history with a report and a chart",
+      "Write and test the firm's import plugin, saved as a draft for an administrator to publish"
+    ],
+    "supportURL": "https://jobplannerhq.com/assistant"
   }
 }
