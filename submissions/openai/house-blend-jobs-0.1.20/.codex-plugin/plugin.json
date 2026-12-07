@@ -1,0 +1,38 @@
+{
+  "name": "house-blend-jobs",
+  "version": "0.1.20",
+  "description": "Skills and a secure connector for working with your firm's JobPlanner.",
+  "author": {
+    "name": "House Blend Studios"
+  },
+  "homepage": "https://jobplannerhq.com/",
+  "repository": "https://github.com/House-Blend-Studios/ai-plugins",
+  "license": "MIT",
+  "keywords": [
+    "jobplanner",
+    "surveying",
+    "jobs",
+    "mcp",
+    "import"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "House Blend Jobs",
+    "shortDescription": "Your firm's jobs, in chat",
+    "longDescription": "Connect ChatGPT to your firm's JobPlanner. See your work for today and the week, find overdue jobs and whose turn is next, and review the team's workload. Turn a client email into a proposed job note or a draft job. Administrators can review firm setup and prepare an import-plugin draft. JobPlanner applies the permissions you grant when connecting.",
+    "developerName": "House Blend Studios",
+    "category": "Productivity",
+    "websiteURL": "https://jobplannerhq.com/",
+    "supportURL": "https://jobplannerhq.com/assistant",
+    "privacyPolicyURL": "https://jobplannerhq.com/privacy",
+    "termsOfServiceURL": "https://jobplannerhq.com/terms",
+    "logo": "./assets/house-blend-jobs.png",
+    "composerIcon": "./assets/house-blend-jobs.png",
+    "defaultPrompt": [
+      "What's on my plate this week?",
+      "What's late, and whose turn is it?",
+      "Who on the team has room for another job?"
+    ]
+  }
+}

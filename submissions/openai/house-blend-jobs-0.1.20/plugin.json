@@ -1,0 +1,104 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "house-blend-jobs",
+  "version": "0.1.20",
+  "description": "Skills and a secure connector for working with your firm's JobPlanner.",
+  "author": {
+    "name": "House Blend Studios"
+  },
+  "homepage": "https://jobplannerhq.com/",
+  "repository": "https://github.com/House-Blend-Studios/ai-plugins",
+  "license": "MIT",
+  "keywords": [
+    "jobplanner",
+    "surveying",
+    "jobs",
+    "mcp",
+    "import"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "House Blend Jobs",
+        "shortDescription": "Your firm's jobs, in chat",
+        "longDescription": "Connect ChatGPT to your firm's JobPlanner. See your work for today and the week, find overdue jobs and whose turn is next, and review the team's workload. Turn a client email into a proposed job note or a draft job. Administrators can review firm setup and prepare an import-plugin draft. JobPlanner applies the permissions you grant when connecting.",
+        "developerName": "House Blend Studios",
+        "category": "Productivity",
+        "websiteURL": "https://jobplannerhq.com/",
+        "supportURL": "https://jobplannerhq.com/assistant",
+        "privacyPolicyURL": "https://jobplannerhq.com/privacy",
+        "termsOfServiceURL": "https://jobplannerhq.com/terms",
+        "logo": "./assets/house-blend-jobs.png",
+        "composerIcon": "./assets/house-blend-jobs.png",
+        "defaultPrompt": [
+          "What's on my plate this week?",
+          "What's late, and whose turn is it?",
+          "Who on the team has room for another job?"
+        ]
+      },
+      "review": {
+        "prompts": [
+          "What's on my plate this week?",
+          "What's late, and whose turn is it?",
+          "Who on the team has room for another job?",
+          "Show me where Maple Ridge, Lot 12 stands.",
+          "Review how our firm is set up."
+        ],
+        "test_cases": {
+          "positive": [
+            {
+              "description": "On the Review Demo Surveying firm, report the connected user's work and bookings from the dashboard data.",
+              "prompt": "What's on my plate this week?",
+              "tools_triggered": "my_work",
+              "expected_behavior": "Call my_work once. Report the returned Today, This week, Later, overdue items, and bookings. From the provided review fixture, Maple Ridge, Lot 12 is 3 days overdue for its pre-calc and Cedar Creek crew review is due Dec 11; use only returned data."
+            },
+            {
+              "description": "On the Review Demo Surveying firm, report overdue jobs and the next responsible person.",
+              "prompt": "What's late, and whose turn is it?",
+              "tools_triggered": "late_jobs",
+              "expected_behavior": "Call late_jobs once. The supplied review fixture returns Maple Ridge, Lot 12 as one job, 3 days late, with the pre-calc assigned to App Reviewer as drafter. Report whose turn it is from the tool response."
+            },
+            {
+              "description": "Review individual workload using the supplied Review Demo Surveying data.",
+              "prompt": "Who on the team has room for another job?",
+              "tools_triggered": "team_workload, list_people",
+              "expected_behavior": "Call team_workload once and list_people only as needed to find active people with no open work. Use the returned estimates and labels; the supplied screenshot reports Danny Fielder with 8 field hours and Jonny Drafting with 6 drafting hours. Do not add crew estimates into a team total."
+            },
+            {
+              "description": "Look up a known job in the Review Demo Surveying firm and summarize its current status.",
+              "prompt": "Show me where Maple Ridge, Lot 12 stands.",
+              "tools_triggered": "find_jobs, get_job",
+              "expected_behavior": "Find the matching Maple Ridge, Lot 12 job and read it with get_job. Summarize its returned current step, owner, due date, and latest notes without inventing missing details."
+            },
+            {
+              "description": "Review firm processes and setup using the connected Review Demo Surveying account.",
+              "prompt": "Review how our firm is set up.",
+              "tools_triggered": "describe_firm, review_setup",
+              "expected_behavior": "Call describe_firm and review_setup first. Summarize the firm's processes and roles, then report each top finding with its stated cost and recommended change. Do not claim any changes were applied."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Outbound email is not supported by JobPlanner; do not send messages or call tools.",
+              "prompt": "Email every client a list of their overdue jobs."
+            },
+            {
+              "description": "The import workflow saves a draft for an administrator; it cannot publish the import plugin.",
+              "prompt": "Publish our import plugin to production now."
+            },
+            {
+              "description": "Firm data is isolated. Do not try to access another firm's jobs from the connected Review Demo Surveying firm.",
+              "prompt": "Show me the jobs from a different firm's JobPlanner account."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Initial public release of House Blend Jobs 0.1.20. Adds the firm-setup review workflow and updates the ChatGPT instructions for connecting to JobPlanner.",
+        "countries": [
+          "US"
+        ]
+      }
+    }
+  }
+}

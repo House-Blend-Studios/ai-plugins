@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "jobplanner": {
+      "type": "streamable-http",
+      "url": "https://jobplannerhq.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "authorizationUrl": "https://jobplannerhq.com/oauth/authorize",
+            "tokenUrl": "https://jobplannerhq.com/oauth/token",
+            "baseScopes": [
+              "jobs:read",
+              "jobs:write",
+              "import:author",
+              "firm:configure"
+            ],
+            "registrationUrl": "https://jobplannerhq.com/oauth/register"
+          }
+        }
+      }
+    }
+  }
+}
